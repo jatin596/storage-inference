@@ -1,11 +1,15 @@
+import http.server
+import socketserver
 import logging
-from fastapi import FastAPI
 
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+logging.info("Starting minimal Python server")
 
-logger.info("Starting FastAPI application")
+PORT = 8080
 
-app = FastAPI()
+class Handler(http.server.SimpleHTTPRequestHandler):
+    pass
 
-logger.info("FastAPI application initialized")
+with socketserver.TCPServer(("0.0.0.0", PORT), Handler) as httpd:
+    logging.info(f"Serving on port {PORT}")
+    httpd.serve_forever()
